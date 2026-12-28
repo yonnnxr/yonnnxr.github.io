@@ -165,6 +165,7 @@ h2 + .label { margin-top: 48px; }
 .severe { display: grid; gap: 28px; margin-top: 36px; }
 .severe .unit { display: flex; align-items: center; gap: 24px; }
 .severe .num { font-size: clamp(110px, 13.2vw, 210px); line-height: 0.92; margin-left: -0.05em; }
+.also { margin-top: 36px; }
 .severe strong { font: 700 clamp(26px, 2.1vw, 32px) / 1.15 var(--narrow); }
 .places { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; }
 .places .num { font-size: min(84px, 19.4vw); line-height: 0.95; margin-left: -0.03em; }

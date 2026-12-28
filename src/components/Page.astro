@@ -54,10 +54,11 @@ const awards = [
         r.dataset.theme = dark ? 'dark' : 'light';
         r.classList.add('js');
         document.querySelector('meta[name=theme-color]').content = dark ? '#0f1216' : '#ffffff';
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          r.classList.add('anim');
-          }
-        window.semScript = setTimeout(() => r.classList.remove('anim', 'js'), 4000);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('anim');
+        window.semScript = setTimeout(() => {
+          if (r.classList.contains('anim')) r.dataset.tarde = '';
+          r.classList.remove('anim', 'js');
+        }, 4000);
       })();
     </script>
   </head>
@@ -146,6 +147,7 @@ const awards = [
               </li>
             ))}
           </ul>
+          <div class="unit also"><strong class="mask"><span class="drop" data-t>{c.duplicates.name[lang]}</span></strong><p class="mask detail"><span class="drop" data-t>{c.duplicates.detail[lang]}</span></p></div>
 
           <h3 class="label"><span class="mask"><span class="drop" data-t>{c.ctfs.title[lang]}</span></span></h3>
           <ul class="places" data-fit>

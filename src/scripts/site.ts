@@ -8,6 +8,8 @@ clearTimeout((window as unknown as { semScript: number }).semScript);
 root.classList.add('js');
 const $ = <T extends HTMLElement>(s: string, p: ParentNode = document) => p.querySelector<T>(s)!;
 const $$ = <T extends HTMLElement>(s: string, p: ParentNode = document) => [...p.querySelectorAll<T>(s)];
+// o script demorou e a página já apareceu parada: se a pessoa ainda está no topo, dá para animar
+if ('tarde' in root.dataset && scrollY < 40) root.classList.add('anim', 'ready');
 const moving = root.classList.contains('anim');
 const WIDE = '(min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 13/10)';
 const TABLET = '(min-width: 700px) and (min-height: 700px) and (max-aspect-ratio: 1299/1000)';

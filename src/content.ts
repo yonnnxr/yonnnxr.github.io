@@ -65,6 +65,11 @@ export const reports = {
   ],
 };
 
+export const duplicates = {
+  name: t('Google e Red Bull', 'Google and Red Bull'),
+  detail: t('Também reportei uma falha para cada em 2026. As duas deram duplicada.', 'I also reported a flaw to each in 2026. Both were duplicates.'),
+};
+
 export const ctfs = {
   title: t('CTFs em 2026', 'CTFs in 2026'),
   rows: [

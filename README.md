@@ -1,4 +1,4 @@
-# Portfólio de Carlos Eduardo Borges
+# Portfólio de Carlos Eduardo Borges (kernely)
 
 Site em [yonnnxr.github.io](https://yonnnxr.github.io), em português e inglês, com tema claro e escuro.
 

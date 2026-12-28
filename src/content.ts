@@ -7,10 +7,10 @@ export const email = 'carlosborges2007edu@gmail.com';
 export const links = { linkedin: 'https://www.linkedin.com/in/kernely/', github: 'https://github.com/yonnnxr', bugcrowd: 'https://bugcrowd.com/h/kernely' };
 
 export const ui = {
-  title: t('Carlos Eduardo Borges, dev full stack e pesquisador de segurança', 'Carlos Eduardo Borges, full stack dev and security researcher'),
+  title: t('Carlos Eduardo Borges (kernely), dev full stack e pesquisador de segurança', 'Carlos Eduardo Borges (kernely), full stack dev and security researcher'),
   description: t(
-    'Dev full stack e pesquisador de segurança em Campo Grande, MS. Hall of Fame da NASA e da GSA.',
-    'Full stack dev and security researcher in Campo Grande, Brazil. NASA and GSA Hall of Fame.',
+    'Portfólio de Carlos Eduardo Borges, o kernely. Dev full stack e pesquisador de segurança em Campo Grande, MS. Hall of Fame da NASA e da GSA.',
+    'Portfolio of Carlos Eduardo Borges, aka kernely. Full stack dev and security researcher in Campo Grande, Brazil. NASA and GSA Hall of Fame.',
   ),
   skip: t('Pular para o conteúdo', 'Skip to content'),
   menu: same('Menu'),
@@ -46,7 +46,7 @@ export const about = {
   prose: [
     t('Comecei na robótica aos 9 anos. Aos 15, entrei no Voucher Desenvolvedor.', 'I got into robotics at 9. At 15, I joined the Voucher Desenvolvedor program.'),
     t('Hoje trabalho como dev full stack e procuro falhas de segurança em bug bounty e CTFs. Estudo Defesa Cibernética na Estácio e Análise e Desenvolvimento de Sistemas no Senac.', 'Today I work as a full stack dev and look for security flaws in bug bounties and CTFs. I study Cyber Defense at Estácio and Systems Analysis and Development at Senac.'),
-    t('Moro em Campo Grande, MS. Gosto de cubo mágico e xadrez.', 'I live in Campo Grande, Brazil. I like Rubik’s cubes and chess.'),
+    t('Moro em Campo Grande, MS. Gosto de cubo mágico e xadrez. Na internet, sou o kernely.', 'I live in Campo Grande, Brazil. I like Rubik’s cubes and chess. Online, I go by kernely.'),
   ],
   stackTitle: same('Stack'),
   stack: 'Python, TypeScript, React, Node.js, PHP, SQL Server, PostgreSQL',

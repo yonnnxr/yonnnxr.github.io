@@ -98,6 +98,8 @@ function measure() {
 }
 
 function update() {
+  // a página pode rolar antes da primeira medida, enquanto as fontes carregam
+  if (!tops.length) return;
   const y = scrollY;
   updateReveals(y);
   const at = (id: string) => tops.find((t) => t.id === id)!.y;
@@ -125,6 +127,7 @@ addEventListener('scroll', () => {
 /* foco por teclado em algo que ficou atrás da folha seguinte: rola até ele */
 document.addEventListener('focusin', (e) => {
   const el = e.target as HTMLElement;
+  if (!tops.length) return;
   if (pinned() && el.closest('.about') && el.matches('a:focus-visible')) { scrollTo({ top: tops.find((t) => t.id === 'sobre')!.y, behavior: 'instant' }); return; }
   const sheet = el.closest<HTMLElement>('.sheet');
   if (!moving || !sheet || !el.matches(':focus-visible')) return;

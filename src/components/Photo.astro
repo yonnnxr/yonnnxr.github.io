@@ -1,0 +1,20 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photos, ui, type Lang, type PhotoKey } from '../content';
+
+interface Props { k: PhotoKey; lang: Lang; sizes: string; class?: string; quiet?: boolean }
+const { k, lang, sizes, class: cls, quiet } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const src = files[`../assets/${k}.jpg`].default;
+const full = await getImage({ src, width: Math.min(src.width, 2000), format: 'webp', quality: 86 });
+const p = photos[k];
+const widths = [360, 640, 960, 1344, 2048].filter((w) => w < src.width).concat(Math.min(src.width, 2048));
+---
+<figure class:list={['photo', cls]} style={`--ratio:${src.width / src.height}`}>
+  <button type="button" class="photo-open" data-full={full.src} data-w={src.width} data-h={src.height} data-k={k}>
+    <span class="sr" data-t>{ui.enlarge[lang]}</span>
+    <span class="photo-clip"><Image src={src} alt={p.alt[lang]} widths={widths} sizes={sizes} format="webp" quality={82} data-ta /><svg class="plus" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v14M9 16h14" /></svg></span>
+  </button>
+  <figcaption data-t class:list={[{ sr: quiet }]}>{p.caption[lang]}</figcaption>
+</figure>

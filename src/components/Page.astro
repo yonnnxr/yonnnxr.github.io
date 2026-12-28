@@ -1,0 +1,261 @@
+---
+import '@fontsource-variable/archivo/index.css';
+import '@fontsource/archivo-narrow/latin-700.css';
+import '../styles/site.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import narrow from '@fontsource/archivo-narrow/files/archivo-narrow-latin-700-normal.woff2?url';
+import { Image, getImage } from 'astro:assets';
+import retrato from '../assets/retrato.jpg';
+import Photo from './Photo.astro';
+import parede from '../assets/parede.jpg';
+import solto from '../assets/retrato-solto.webp';
+import * as c from '../content';
+
+interface Props { lang: c.Lang }
+const { lang } = Astro.props;
+const { ui } = c;
+const other = lang === 'pt' ? '/en/' : '/';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const og = await getImage({ src: retrato, width: 626, format: 'jpg' });
+const name = ['Carlos', 'Eduardo', 'Borges'];
+const title = (id: string) => c.sections.find((s) => s.id === id)!.label[lang];
+const [aesbe, hackathon, m25, m24, m26, inova] = c.awards.rows;
+const awards = [
+  [{ k: 'medalha', r: m24 }, { k: 'hackathon', r: hackathon }, { k: 'trofeu', r: m25 }],
+  [{ k: 'trofeus', r: aesbe }, { k: 'inova', r: inova }, { k: 'medalha26', r: m26 }],
+] as { k: c.PhotoKey; r: c.Row }[][];
+---
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{ui.title[lang]}</title>
+    <meta name="description" content={ui.description[lang]} />
+    <link rel="canonical" href={abs(lang === 'pt' ? '/' : '/en/')} />
+    <link rel="alternate" hreflang="pt-BR" href={abs('/')} />
+    <link rel="alternate" hreflang="en" href={abs('/en/')} />
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={ui.title[lang]} />
+    <meta property="og:description" content={ui.description[lang]} />
+    <meta property="og:url" content={abs(lang === 'pt' ? '/' : '/en/')} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={narrow} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        const r = document.documentElement;
+        let saved = null;
+        try { saved = localStorage.getItem('tema'); } catch {}
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        r.dataset.theme = dark ? 'dark' : 'light';
+        r.classList.add('js');
+        document.querySelector('meta[name=theme-color]').content = dark ? '#0f1216' : '#ffffff';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          r.classList.add('anim');
+          }
+        window.semScript = setTimeout(() => r.classList.remove('anim', 'js'), 4000);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo" data-t>{ui.skip[lang]}</a>
+
+    <header class="bar">
+      <a class="brand" href="#topo" aria-label="kernely, Carlos Borges">
+        <span class="brand-roll" aria-hidden="true"><span>kernely</span><span class="brand-name">Carlos Borges</span></span>
+      </a>
+      <nav class="nav" aria-label={ui.nav[lang]} data-ta>
+        {c.sections.map((s) => <a href={`#${s.id}`} data-t>{s.label[lang]}</a>)}
+        <i class="nav-line" aria-hidden="true"></i>
+      </nav>
+      <div class="tools">
+        <span class="bar-switches"><a class="tool" data-lang-switch href={other} lang={lang === 'pt' ? 'en' : 'pt-BR'} hreflang={lang === 'pt' ? 'en' : 'pt-BR'} aria-label={ui.otherLangLabel[lang]} data-ta><span data-t>{ui.otherLang[lang]}</span></a>
+        <button class="tool js-only" type="button" data-theme-switch aria-label={ui.themeLabel[lang]} data-ta>
+          <span class="to-dark" data-t>{ui.dark[lang]}</span><span class="to-light" data-t>{ui.light[lang]}</span>
+        </button></span>
+        <button class="tool menu-button js-only" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-roll"><span><span data-t>{ui.menu[lang]}</span></span><span aria-hidden="true"><span data-t>{ui.close[lang]}</span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" inert>
+      <nav aria-label={ui.nav[lang]} data-ta>
+        {c.sections.map((s) => (
+          <a href={`#${s.id}`}><i class="rule" aria-hidden="true"></i><span class="mask"><span class="menu-word" data-t>{s.label[lang]}</span></span></a>
+        ))}
+      </nav>
+      <div class="menu-switches"><a class="tool" data-lang-switch href={other} lang={lang === 'pt' ? 'en' : 'pt-BR'} hreflang={lang === 'pt' ? 'en' : 'pt-BR'} aria-label={ui.otherLangLabel[lang]} data-ta><span data-t>{ui.otherLang[lang]}</span></a>
+        <button class="tool js-only" type="button" data-theme-switch aria-label={ui.themeLabel[lang]} data-ta>
+          <span class="to-dark" data-t>{ui.dark[lang]}</span><span class="to-light" data-t>{ui.light[lang]}</span>
+        </button></div>
+    </div>
+
+    <main id="conteudo" tabindex="-1">
+      <span class="anchor" id="topo"></span>
+      <div class="open">
+        <div class="stage">
+          <div class="scene"><div class="scene-in">
+            <Image class="wall" src={parede} alt="" widths={[800, 1600]} sizes="100vw" format="webp" quality={82} loading="eager" />
+            <Image class="solo" src={solto} alt={lang === 'pt' ? 'Retrato de Carlos Eduardo Borges' : 'Portrait of Carlos Eduardo Borges'} widths={[700, 1050, 1400]} sizes="(min-width: 700px) 100vh, 560px" format="webp" quality={86} loading="eager" fetchpriority="high" data-ta />
+          </div></div>
+          <div class="hello">
+            <h1 aria-label="Carlos Eduardo Borges">{name.map((n) => <span class="mask" aria-hidden="true"><span class="name-word"><span class="leave">{n}</span></span></span>)}</h1>
+            <p class="mask"><span class="hello-line"><span class="leave" data-t>{c.line[lang]}</span></span></p>
+          </div>
+          <section class="about" aria-labelledby="t-sob">
+            <span class="anchor" id="sobre"></span>
+            <h2 id="t-sob" tabindex="-1"><span class="mask"><span class="rise" data-t>{title('sobre')}</span></span></h2>
+            <div class="prose">{c.about.prose.map((x) => <p class="mask"><span class="rise" data-t>{x[lang]}</span></p>)}</div>
+            <div class="facts">
+              <div><strong class="mask"><span class="rise" data-t>{c.about.stackTitle[lang]}</span></strong><p class="mask"><span class="rise">{c.about.stack}</span></p></div>
+              <div><strong class="mask"><span class="rise" data-t>{c.about.workTitle[lang]}</span></strong><p class="mask"><span class="rise" data-t>{c.about.work[lang]}</span></p></div>
+              <ul>
+                <li class="mask"><span class="rise"><a href={c.links.linkedin} rel="me noopener">LinkedIn</a></span></li>
+                <li class="mask"><span class="rise"><a href={c.links.github} rel="me noopener">GitHub</a></span></li>
+                <li class="mask"><span class="rise"><a href={`mailto:${c.email}`} data-t>{ui.mail[lang]}</a></span></li>
+                <li class="mask"><span class="rise"><a href={ui.cvFile[lang]} target="_blank" rel="noopener" data-ta><span data-t>{ui.cv[lang]}</span></a></span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <span class="anchor" id="reconhecimentos"></span>
+      <div class="sheet recognition">
+        <section aria-labelledby="t-rec">
+          <h2 id="t-rec" tabindex="-1"><span class="mask"><span class="drop" data-t>{title('reconhecimentos')}</span></span></h2>
+
+          <h3 class="label"><span class="mask"><span class="drop" data-t>{c.reports.title[lang]}</span></span></h3>
+          <div class="strip strip-a">
+            <Photo k="carta" lang={lang} sizes="(min-width: 760px) 29vw, 92vw" />
+            <Photo k="homenagem" lang={lang} sizes="(min-width: 760px) 66vw, 92vw" />
+          </div>
+          <ul class="severe">
+            {c.reports.rows.map((r, i) => (
+              <li class="unit">
+                <b class="mask num"><span class="drop" data-t>{r.result[lang]}</span></b>
+                <div><strong class="mask"><span class="drop" data-t>{r.name[lang]}</span></strong><p class="mask detail"><span class="drop" data-t>{r.detail[lang]}</span></p><p class="mask"><span class="drop proofs">
+                  {i === 0 && <button type="button" class="see js-only" data-photo="carta" data-t>{ui.seeLetter[lang]}</button>}
+                  <a class="see" href={c.links.bugcrowd} target="_blank" rel="noopener"><span data-t>{ui.seeBugcrowd[lang]}</span><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg><span class="sr" data-t>{ui.newTab[lang]}</span></a>
+                </span></p></div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 class="label"><span class="mask"><span class="drop" data-t>{c.ctfs.title[lang]}</span></span></h3>
+          <ul class="places" data-fit>
+            {c.ctfs.rows.map((r) => (
+              <li class="unit">
+                <b class="mask num" data-fit-part><span class="drop" data-t>{r.result[lang]}</span></b>
+                <div><strong class="mask"><span class="drop" data-t>{r.name[lang]}</span></strong><p class="mask detail"><span class="drop" data-t>{r.detail[lang]}</span></p></div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 class="label"><span class="mask"><span class="drop" data-t>{c.awards.title[lang]}</span></span></h3>
+          {awards.map((group) => (
+            <ul class="strip awards">
+              {group.map(({ k, r }) => (
+                <li class:list={['award', { broad: k === 'hackathon' || k === 'inova' }]} style={`--ratio:${{ medalha: 0.7826, hackathon: 1.348, trofeu: 0.75, trofeus: 0.75, inova: 1.25, medalha26: 0.7505 }[k as string]}`}>
+                  <Photo k={k} lang={lang} quiet sizes={k === 'hackathon' || k === 'inova' ? '(min-width: 760px) 43vw, 92vw' : '(min-width: 760px) 25vw, 46vw'} />
+                  <div class="unit">
+                    <b class="mask num"><span class="drop" data-t>{r.result[lang]}</span></b>
+                    <div><strong class="mask"><span class="drop" data-t>{r.name[lang]}</span></strong><p class="mask detail"><span class="drop" data-t>{r.detail[lang]}</span></p></div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ))}
+          <div class="unit alone"><strong class="mask"><span class="drop" data-t>{c.obmep.name[lang]}</span></strong><p class="mask detail"><span class="drop" data-t>{c.obmep.detail[lang]}</span></p></div>
+        </section>
+        <span class="anchor" id="midia"></span>
+        <section class="press" aria-labelledby="t-mid">
+          <h2 id="t-mid" tabindex="-1"><span class="mask"><span class="drop" data-t>{title('midia')}</span></span></h2>
+          <div class="cover">
+            <Photo k="veja" lang={lang} sizes="(min-width: 900px) 46vw, 92vw" />
+            <a class="row cover-text" href={c.veja.url} target="_blank" rel="noopener">
+              <i class="rule rule-strong" aria-hidden="true"></i>
+              <span class="mask cover-outlet"><span class="drop">{c.veja.outlet}</span></span>
+              <span class="mask cover-headline" lang="pt-BR"><span class="drop">{c.veja.headline}</span></span>
+              <span class="mask when"><span class="drop" data-t>{c.veja.when[lang]}</span></span>
+              <span class="mask cover-cta"><span class="drop" data-t>{c.veja.cta[lang]}</span></span>
+            </a>
+          </div>
+          <ul class="clippings">
+            {c.press.filter((p) => p.url).map((p) => (
+              <li class="row">
+                <i class="rule" aria-hidden="true"></i>
+                <a href={p.url} target="_blank" rel="noopener">
+                  <span class="mask outlet"><span class="drop">{p.outlet}<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg></span></span>
+                  <span class="mask when"><span class="drop" data-t>{p.when[lang]}</span></span>
+                  <span class="mask headline" lang="pt-BR"><span class="drop">{p.headline}</span></span>
+                  <span class="sr" data-t>{ui.newTab[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="row more">
+            <i class="rule" aria-hidden="true"></i>
+            <strong class="mask"><span class="drop" data-t>{c.more.title[lang]}</span></strong>
+            <ul class="mask"><li class="drop">{c.more.items.map((m) => <a href={m.url} target="_blank" rel="noopener">{m.outlet}</a>)}</li></ul>
+          </div>
+        </section>
+        <div class="veil" aria-hidden="true"></div>
+      </div>
+
+      <span class="anchor" id="experiencia"></span>
+      <section class="sheet experience" aria-labelledby="t-exp">
+        <h2 id="t-exp" tabindex="-1"><span class="mask"><span class="drop" data-t>{title('experiencia')}</span></span></h2>
+        <ul>
+          {c.jobs.map((j) => (
+            <li class="job">
+              <h3 class="mask"><span class="slide"><span class="drop" data-t>{j.company[lang]}</span></span></h3>
+              <div>
+                <strong class="mask"><span class="drop" data-t>{j.role[lang]}</span></strong>
+                <span class="mask when"><span class="drop" data-t>{j.when[lang]}</span></span>
+                <p class="mask"><span class="drop" data-t>{j.what[lang]}</span></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="veil" aria-hidden="true"></div>
+      </section>
+
+      <span class="anchor" id="formacao"></span>
+      <div class="last">
+        <section class="education" aria-labelledby="t-for">
+          <h2 id="t-for" tabindex="-1"><span class="mask"><span class="drop" data-t>{title('formacao')}</span></span></h2>
+          <Photo k="formatura" lang={lang} sizes="94vw" class="wide" />
+          <div class="studying">
+            {c.studying.map((x) => <div class="unit"><h3 class="mask"><span class="drop" data-t>{x.name[lang]}</span></h3><p class="mask detail"><span class="drop" data-t>{x.detail[lang]}</span></p></div>)}
+          </div>
+          <div class="training">
+            {c.training.map((g) => <div class="unit"><h3 class="mask"><span class="drop" data-t>{g.title[lang]}</span></h3><ul>{g.items.map((x) => <li class="mask detail"><span class="drop" data-t>{x[lang]}</span></li>)}</ul></div>)}
+          </div>
+        </section>
+        <span class="anchor" id="contato"></span>
+        <section class="contact" aria-labelledby="t-con">
+          <div class="contact-top">
+            <h2 id="t-con" tabindex="-1"><span class="mask"><span class="drop" data-t>{title('contato')}</span></span></h2>
+            <p><a href={c.links.linkedin} rel="me noopener">linkedin.com/in/kernely</a><a href={c.links.github} rel="me noopener">github.com/yonnnxr</a><a href={ui.cvFile[lang]} target="_blank" rel="noopener" data-ta><span data-t>{ui.cv[lang]}</span></a></p>
+          </div>
+          <div class="mail-row unit" data-fit><a class="mail mask" data-fit-part href={`mailto:${c.email}`}><span class="drop">{c.email}</span></a></div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="viewer" aria-label={ui.enlarge[lang]} data-ta>
+      <div class="viewer-top">
+        <button type="button" data-prev data-t>{ui.previous[lang]}</button><button type="button" data-next data-t>{ui.next[lang]}</button><button type="button" data-close data-t>{ui.close[lang]}</button>
+      </div>
+      <div class="viewer-pan"><img alt="" /></div>
+      <p></p>
+    </dialog>
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

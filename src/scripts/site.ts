@@ -160,6 +160,7 @@ function goTo(id: string, smooth: boolean) {
 document.addEventListener('click', (e) => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
   if (!link || link.classList.contains('skip')) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   const id = link.hash.slice(1);
   setMenu(false);
   if (!goTo(id, true)) return;
@@ -295,6 +296,7 @@ async function show(i: number) {
   $('p', viewer).textContent = t.parentElement!.querySelector('figcaption')!.textContent;
   return true;
 }
+thumbs.forEach((t) => { t.disabled = false; });
 thumbs.forEach((t, i) => t.addEventListener('click', async () => {
   const clip = $('.photo-clip', t);
   if (!(await show(i)) || viewer.open) return;
@@ -440,8 +442,10 @@ async function start() {
   root.classList.add('ready');
   measure();
   ScrollTrigger.refresh();
+  // só numa visita nova: ao recarregar ou voltar, o navegador já devolve a posição
+  const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
   const id = location.hash.slice(1);
-  if (id) goTo(id, false);
+  if (id && (!visit || visit.type === 'navigate')) goTo(id, false);
   let w = innerWidth;
   new ResizeObserver(() => { measure(); }).observe($('main'));
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; measure(); ScrollTrigger.refresh(); } else measure(); });

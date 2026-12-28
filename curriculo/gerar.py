@@ -133,3 +133,6 @@ for d in (PT, EN):
         saida = PUBLICO / f'{d["arquivo"]}.pdf'
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', f'--user-data-dir={t}/perfil', f'--print-to-pdf={saida}', h.as_uri()], check=True, capture_output=True, timeout=60)
         print(saida.name, saida.stat().st_size)
+
+# endereço antigo, já enviado a outras pessoas
+(PUBLICO / 'curriculo.pdf').write_bytes((PUBLICO / 'curriculo-carlos-borges.pdf').read_bytes())

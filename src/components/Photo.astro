@@ -12,7 +12,7 @@ const p = photos[k];
 const widths = [360, 640, 960, 1344, 2048].filter((w) => w < src.width).concat(Math.min(src.width, 2048));
 ---
 <figure class:list={['photo', cls]} style={`--ratio:${src.width / src.height}`}>
-  <button type="button" class="photo-open" data-full={full.src} data-w={src.width} data-h={src.height} data-k={k}>
+  <button type="button" class="photo-open" disabled data-full={full.src} data-w={src.width} data-h={src.height} data-k={k}>
     <span class="sr" data-t>{ui.enlarge[lang]}</span>
     <span class="photo-clip"><Image src={src} alt={p.alt[lang]} widths={widths} sizes={sizes} format="webp" quality={82} data-ta /><svg class="plus" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v14M9 16h14" /></svg></span>
   </button>

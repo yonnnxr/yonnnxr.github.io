@@ -19,7 +19,8 @@ PT = dict(lang='pt-BR', arquivo='curriculo-carlos-borges', titulo='Currículo de
   ]),
   ('Pesquisa em segurança', [('ul', [
     '<b>NASA, P1:</b> execução remota de código em um repositório do Goddard Space Flight Center, por desserialização insegura com pickle (CWE-502). Fiz a prova de conceito, a falha foi validada e corrigida, e recebi uma Letter of Appreciation. Hall of Fame, 2026.',
-    '<b>GSA, governo dos EUA, P1:</b> exposição de dados pessoais. Hall of Fame, 2026. Detalhes em sigilo, conforme o programa.'])]),
+    '<b>GSA, governo dos EUA, P1:</b> exposição de dados pessoais. Hall of Fame, 2026. Detalhes em sigilo, conforme o programa.',
+    '<b>Google e Red Bull:</b> uma falha reportada para cada em 2026, ambas classificadas como duplicadas.'])]),
   ('Competições e reconhecimentos', [('ul', [
     '<b>CTFs em 2026:</b> 23º nas Américas no Kaspersky CTF, solo, entre mais de 300 times; 46º entre quase 2.400 na Operação Curupira 3.0, com 100% dos desafios; 187º entre 5.637 equipes no Hack The Box Holmes, com 109 de 111; 81º entre 400 times no NNS CTF, solo.',
     '<b>Maratona de Programação do Senac:</b> campeão em 2024 e 2025, 3º lugar em 2026.',
@@ -60,7 +61,8 @@ EN = dict(lang='en', arquivo='resume-carlos-borges', titulo='Resume of Carlos Ed
   ]),
   ('Security research', [('ul', [
     '<b>NASA, P1:</b> remote code execution in a Goddard Space Flight Center repository, through insecure deserialization with pickle (CWE-502). I built the proof of concept, the flaw was validated and fixed, and I received a Letter of Appreciation. Hall of Fame, 2026.',
-    '<b>GSA, US government, P1:</b> personal data exposure. Hall of Fame, 2026. Details undisclosed, per program rules.'])]),
+    '<b>GSA, US government, P1:</b> personal data exposure. Hall of Fame, 2026. Details undisclosed, per program rules.',
+    '<b>Google and Red Bull:</b> one flaw reported to each in 2026, both classified as duplicates.'])]),
   ('Competitions and recognition', [('ul', [
     '<b>CTFs in 2026:</b> 23rd in the Americas at Kaspersky CTF, solo, among 300+ teams; 46th among nearly 2,400 at Operação Curupira 3.0, with 100% of the challenges; 187th among 5,637 teams at Hack The Box Holmes, with 109 of 111; 81st among 400 teams at NNS CTF, solo.',
     '<b>Senac Programming Marathon:</b> champion in 2024 and 2025, 3rd place in 2026.',

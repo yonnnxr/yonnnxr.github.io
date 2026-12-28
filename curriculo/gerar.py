@@ -76,7 +76,7 @@ EN = dict(lang='en', arquivo='resume-carlos-borges', titulo='Resume of Carlos Ed
     '<b>Geoprocessing:</b> Leaflet, WebGIS, QGIS and GeoJSON.',
     '<b>Infrastructure and tools:</b> Linux, Docker, Git, GitHub Actions, AWS, Azure, Cloudflare, Burp Suite, Nmap and Metasploit.'])]),
   ('Projects', [('ul', [
-    '<b>Se Acha Pantanal, 2025:</b> frontend architecture of a tourism platform with maps, routes, filters, accessibility and Portuguese and English versions. Won the Pantanal Tech Hackathon and was selected for incubation. React 18, Vite, Tailwind CSS and Leaflet.',
+    '<b>Se Acha Pantanal, 2025:</b> frontend architecture of a tourism platform with maps, routes, filters, accessibility and Portuguese and English versions. Won the Pantanal Tech Hackathon and was incubated. React 18, Vite, Tailwind CSS and Leaflet.',
     '<b>SISGETI, 2025:</b> presentation page of a land management system for public administrators. Next.js and Tailwind CSS.'])]),
   ('Education', [('ul', [
     '<b>Technology degree in Cyber Defense,</b> Estácio. 2026 to 2028, in progress.',

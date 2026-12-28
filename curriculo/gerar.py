@@ -40,7 +40,7 @@ PT = dict(lang='pt-BR', arquivo='curriculo-carlos-borges', titulo='Currículo de
   ('Formação', [('ul', [
     '<b>Tecnologia em Defesa Cibernética,</b> Estácio. 2026 a 2028, cursando.',
     '<b>Tecnologia em Análise e Desenvolvimento de Sistemas,</b> Senac. 2026 a 2028, cursando.',
-    '<b>Técnico em Desenvolvimento de Software,</b> Senac, Voucher Desenvolvedor. 2024 a 2025.'])]),
+    '<b>Técnico em Desenvolvimento de Sistemas,</b> Senac, Voucher Desenvolvedor. 2024 a 2025.'])]),
   ('Cursos e certificações', [('ul', [
     '<b>Segurança:</b> Hackers do Bem, Nivelamento e Básico (RNP); Introduction to Cybersecurity (Cisco).',
     '<b>Desenvolvimento:</b> React e Next.js, 50h (Senac MS); TypeScript, Node.js e Git (DIO); Python Essentials 1 e 2 e JavaScript Essentials 1 (Cisco).',
@@ -81,7 +81,7 @@ EN = dict(lang='en', arquivo='resume-carlos-borges', titulo='Resume of Carlos Ed
   ('Education', [('ul', [
     '<b>Technology degree in Cyber Defense,</b> Estácio. 2026 to 2028, in progress.',
     '<b>Technology degree in Systems Analysis and Development,</b> Senac. 2026 to 2028, in progress.',
-    '<b>Technical course in Software Development,</b> Senac, Voucher Desenvolvedor. 2024 to 2025.'])]),
+    '<b>Technical course in Systems Development,</b> Senac, Voucher Desenvolvedor. 2024 to 2025.'])]),
   ('Courses and certificates', [('ul', [
     '<b>Security:</b> Hackers do Bem, Foundation and Basic (RNP); Introduction to Cybersecurity (Cisco).',
     '<b>Development:</b> React and Next.js, 50h (Senac MS); TypeScript, Node.js and Git (DIO); Python Essentials 1 and 2 and JavaScript Essentials 1 (Cisco).',

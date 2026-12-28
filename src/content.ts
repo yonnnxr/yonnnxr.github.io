@@ -149,7 +149,7 @@ export const studying = [
 ];
 export const training = [
   { title: t('Técnicos e cursos', 'Technical and other courses'), items: [
-    t('Desenvolvimento de Software, Senac, 2024 a 2025', 'Software Development, Senac, 2024 to 2025'),
+    t('Desenvolvimento de Sistemas, Senac, 2024 a 2025', 'Systems Development, Senac, 2024 to 2025'),
     t('Recursos Humanos, Senac, 2024', 'Human Resources, Senac, 2024'),
     t('Marketing Digital e Administração, EE Aracy Eudociak, 2023', 'Digital Marketing and Business Administration, EE Aracy Eudociak, 2023'),
     t('Robótica com Lego, SESI, 2019', 'Lego Robotics, SESI, 2019'),

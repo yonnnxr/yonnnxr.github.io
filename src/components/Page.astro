@@ -30,6 +30,7 @@ const ld = JSON.stringify({
       '@type': 'Person', '@id': `${home}#carlos`, name: 'Carlos Eduardo Borges', alternateName: ['kernely', 'Carlos Borges', 'yonnnxr'], url: home,
       image: [abs(portrait.src), share], description: ui.description[lang], jobTitle: c.line[lang],
       worksFor: { '@type': 'Organization', name: 'Scale2Clinic' },
+      owns: { '@type': 'Organization', name: 'CEPB Solutions', url: 'https://cepbsolutions.com.br/', founder: { '@id': `${home}#carlos` } },
       address: { '@type': 'PostalAddress', addressLocality: 'Campo Grande', addressRegion: 'MS', addressCountry: 'BR' },
       knowsAbout: ['Bug bounty', 'Application security', 'CTF', 'Full stack development', 'Python', 'TypeScript', 'React'],
       award: c.reports.rows.map((r) => `Hall of Fame, ${r.name[lang]}, 2026`),
@@ -79,6 +80,8 @@ const awards = [
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={narrow} as="font" type="font/woff2" crossorigin />
     <script is:inline>
+      // endereços antigos levam ao atual, na mesma página
+      if (['yonnnxr.github.io', 'carloseduardoborges.pages.dev'].includes(location.hostname)) location.replace('https://carlosborges.cepbsolutions.com.br' + location.pathname + location.search + location.hash);
       (() => {
         const r = document.documentElement;
         let saved = null;
@@ -254,6 +257,7 @@ const awards = [
                 <strong class="mask"><span class="drop" data-t>{j.role[lang]}</span></strong>
                 <span class="mask when"><span class="drop" data-t>{j.when[lang]}</span></span>
                 <p class="mask"><span class="drop" data-t>{j.what[lang]}</span></p>
+                {j.url && <p class="mask"><span class="drop proofs"><a class="see" href={j.url} target="_blank" rel="noopener"><span data-t>{ui.seeProjects[lang]}</span><svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg><span class="sr" data-t>{ui.newTab[lang]}</span></a></span></p>}
               </div>
             </li>
           ))}

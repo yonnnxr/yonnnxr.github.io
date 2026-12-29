@@ -3,15 +3,16 @@ import html, os, pathlib, subprocess, tempfile
 AQUI = pathlib.Path(__file__).resolve().parent
 F = AQUI.parent / 'node_modules'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-SITE = [('linkedin.com/in/kernely', 'https://www.linkedin.com/in/kernely/'), ('github.com/yonnnxr', 'https://github.com/yonnnxr'), ('bugcrowd.com/h/kernely', 'https://bugcrowd.com/h/kernely')]
+SITE = [('carlosborges.cepbsolutions.com.br', 'https://carlosborges.cepbsolutions.com.br/'), ('linkedin.com/in/kernely', 'https://www.linkedin.com/in/kernely/'), ('github.com/yonnnxr', 'https://github.com/yonnnxr'), ('bugcrowd.com/h/kernely', 'https://bugcrowd.com/h/kernely')]
 MAIL = 'carlosborges2007edu@gmail.com'
 VEJA = 'https://veja.abril.com.br/ciencia/a-nasa-me-reconheceu/'
 
 PT = dict(lang='pt-BR', arquivo='curriculo-carlos-borges', titulo='Currículo de Carlos Eduardo Borges',
   cargo='Desenvolvedor Full Stack e Pesquisador de Segurança', local='Campo Grande, MS. Presencial, híbrido ou remoto',
   secoes=[
-  ('Resumo', [('p', 'Trabalho com desenvolvimento full stack, automação e integração de sistemas, e hoje também respondo pela segurança da aplicação na Scale2Clinic. Na pesquisa em segurança, tive dois reportes P1 reconhecidos: um pela NASA e outro pela GSA, do governo dos Estados Unidos. Gosto de entender o problema antes de escolher a tecnologia.')]),
+  ('Resumo', [('p', 'Trabalho com desenvolvimento full stack, automação e integração de sistemas, e hoje também respondo pela segurança da aplicação na Scale2Clinic. Também sou fundador da CEPB Solutions. Na pesquisa em segurança, tive dois reportes P1 reconhecidos: um pela NASA e outro pela GSA, do governo dos Estados Unidos. Gosto de entender o problema antes de escolher a tecnologia.')]),
   ('Experiência', [
+    ('job', 'Fundador', 'CEPB Solutions', 'dez. 2026 – atual', 'Campo Grande, MS', ['Faço sites, landing pages, sistemas sob medida e automações para negócios de qualquer área.', 'Atendo cada cliente direto, da primeira conversa à entrega e ao suporte.', 'Portfólio com 12 projetos conceito, entre sites, sistemas, marcas e divulgação: <a href="https://cepbsolutions.com.br/">cepbsolutions.com.br</a>']),
     ('job', 'Desenvolvedor Full Stack', 'Scale2Clinic', 'nov. 2026 – atual', 'Remoto, tempo integral', ['Desenvolvo a aplicação de ponta a ponta e sou o responsável pela segurança dela.']),
     ('job', 'COO e sócio', 'JELCH Group', 'jun. 2026 – atual', 'Campo Grande, MS. Híbrido', ['Cuido de prioridades, prazos e entregas do grupo.', 'Acompanho desenvolvimento, testes e usabilidade do Achô!, plataforma de descoberta de produtos, serviços e eventos da região.']),
     ('job', 'Pentester', 'Empresa confidencial, freelance', 'mar. 2026 – mai. 2026', 'Remoto, dentro de escopo autorizado', ['Testei aplicações web em produção, buscando falhas do OWASP Top 10 e de lógica de negócio.', 'Escrevi os relatórios com evidências, prova de conceito, impacto e correção, e apresentei os riscos aos responsáveis.']),
@@ -36,6 +37,8 @@ PT = dict(lang='pt-BR', arquivo='curriculo-carlos-borges', titulo='Currículo de
     '<b>Geoprocessamento:</b> Leaflet, WebGIS, QGIS e GeoJSON.',
     '<b>Infraestrutura e ferramentas:</b> Linux, Docker, Git, GitHub Actions, AWS, Azure, Cloudflare, Burp Suite, Nmap e Metasploit.'])]),
   ('Projetos', [('ul', [
+    '<b>Portfólio pessoal, 2026:</b> site em português e inglês, com temas claro e escuro e animações. Astro, TypeScript e GSAP. <a href="https://carlosborges.cepbsolutions.com.br/">Ver o site</a>',
+    '<b>CEPB Solutions, 2026, projetos conceito:</b> <a href="https://rotivo.cepbsolutions.com.br/">Rotivo</a>, sistema de agenda, clientes e financeiro para empresas de ar-condicionado; <a href="https://serenalto.cepbsolutions.com.br/">Clínica Serenalto</a>, site com pedido de consulta; <a href="https://tardinha.cepbsolutions.com.br/">Tardinha</a>, marca e embalagens de erva para tereré; <a href="https://cepbsolutions.com.br/divulgacao">Segunda Fome</a>, posts e cardápio de hamburgueria.',
     '<b>Se Acha Pantanal, 2025:</b> arquitetura frontend de uma plataforma turística com mapas, rotas, filtros, acessibilidade e versões em português e inglês. Venceu o Hackathon Pantanal Tech e foi incubado. React 18, Vite, Tailwind CSS e Leaflet.',
     '<b>SISGETI, 2025:</b> página de apresentação de um sistema de gestão territorial para gestores públicos. Next.js e Tailwind CSS.'])]),
   ('Formação', [('ul', [
@@ -52,8 +55,9 @@ PT = dict(lang='pt-BR', arquivo='curriculo-carlos-borges', titulo='Currículo de
 EN = dict(lang='en', arquivo='resume-carlos-borges', titulo='Resume of Carlos Eduardo Borges',
   cargo='Full Stack Developer and Security Researcher', local='Campo Grande, Brazil. On-site, hybrid or remote',
   secoes=[
-  ('Summary', [('p', 'I work with full stack development, automation and systems integration, and I am currently also responsible for application security at Scale2Clinic. In security research, I have had two P1 reports recognized: one by NASA and one by the GSA, of the US government. I like to understand the problem before choosing the technology.')]),
+  ('Summary', [('p', 'I work with full stack development, automation and systems integration, and I am currently also responsible for application security at Scale2Clinic. I am also the founder of CEPB Solutions. In security research, I have had two P1 reports recognized: one by NASA and one by the GSA, of the US government. I like to understand the problem before choosing the technology.')]),
   ('Experience', [
+    ('job', 'Founder', 'CEPB Solutions', 'Dec 2026 – present', 'Campo Grande, Brazil', ['I build websites, landing pages, custom systems and automations for businesses of any kind.', 'I work directly with each client, from first conversation to delivery and support.', 'Portfolio of 12 concept projects, covering websites, systems, brands and promotion: <a href="https://cepbsolutions.com.br/">cepbsolutions.com.br</a>']),
     ('job', 'Full Stack Developer', 'Scale2Clinic', 'Nov 2026 – present', 'Remote, full time', ['I develop the application end to end and am responsible for its security.']),
     ('job', 'COO and partner', 'JELCH Group', 'Jun 2026 – present', 'Campo Grande, Brazil. Hybrid', ['I handle the group’s priorities, deadlines and delivery.', 'I oversee development, testing and usability of Achô!, a platform for discovering local products, services and events.']),
     ('job', 'Penetration Tester', 'Confidential company, freelance', 'Mar 2026 – May 2026', 'Remote, within an authorized scope', ['Tested production web applications for OWASP Top 10 and business logic flaws.', 'Wrote reports with evidence, proof of concept, impact and remediation, and presented the risks to stakeholders.']),
@@ -78,6 +82,8 @@ EN = dict(lang='en', arquivo='resume-carlos-borges', titulo='Resume of Carlos Ed
     '<b>Geoprocessing:</b> Leaflet, WebGIS, QGIS and GeoJSON.',
     '<b>Infrastructure and tools:</b> Linux, Docker, Git, GitHub Actions, AWS, Azure, Cloudflare, Burp Suite, Nmap and Metasploit.'])]),
   ('Projects', [('ul', [
+    '<b>Personal portfolio, 2026:</b> website in Portuguese and English, with light and dark themes and animations. Astro, TypeScript and GSAP. <a href="https://carlosborges.cepbsolutions.com.br/en/">See the site</a>',
+    '<b>CEPB Solutions, 2026, concept projects:</b> <a href="https://rotivo.cepbsolutions.com.br/">Rotivo</a>, a scheduling, client and finance system for air conditioning companies; <a href="https://serenalto.cepbsolutions.com.br/">Clínica Serenalto</a>, a clinic website with appointment requests; <a href="https://tardinha.cepbsolutions.com.br/">Tardinha</a>, brand and packaging for a tereré herb; <a href="https://cepbsolutions.com.br/divulgacao">Segunda Fome</a>, posts and menu for a burger place.',
     '<b>Se Acha Pantanal, 2025:</b> frontend architecture of a tourism platform with maps, routes, filters, accessibility and Portuguese and English versions. Won the Pantanal Tech Hackathon and was incubated. React 18, Vite, Tailwind CSS and Leaflet.',
     '<b>SISGETI, 2025:</b> presentation page of a land management system for public administrators. Next.js and Tailwind CSS.'])]),
   ('Education', [('ul', [

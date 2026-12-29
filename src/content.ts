@@ -25,6 +25,7 @@ export const ui = {
   otherLangLabel: t('EN, read in English', 'PT, ler em português'),
   nav: t('Seções', 'Sections'),
   seeLetter: t('Ver a carta', 'See the letter'),
+  seeProjects: t('Ver os projetos', 'See the projects'),
   seeBugcrowd: t('Ver no Bugcrowd', 'See on Bugcrowd'),
   newTab: t('abre em nova aba', 'opens in a new tab'),
   enlarge: t('Ampliar foto', 'Enlarge photo'),
@@ -141,7 +142,9 @@ export const photos = {
 };
 export type PhotoKey = keyof typeof photos;
 
-export const jobs = [
+type Job = { company: L; when: L; role: L; what: L; url?: string };
+export const jobs: Job[] = [
+  { company: same('CEPB Solutions'), when: t('Dez. 2026 – hoje', 'Dec 2026 – present'), role: t('Fundador', 'Founder'), what: t('Faço sites, sistemas sob medida, automações e marcas para negócios de qualquer área. Atendo cada cliente direto, da primeira conversa à entrega.', 'I build websites, custom systems, automations and brands for businesses of any kind. I work directly with each client, from first conversation to delivery.'), url: 'https://cepbsolutions.com.br/' },
   { company: same('Scale2Clinic'), when: t('Nov. 2026 – hoje', 'Nov 2026 – present'), role: t('Desenvolvedor full stack', 'Full stack developer'), what: t('Desenvolvo a aplicação e sou o responsável pela segurança dela. Remoto, em tempo integral.', 'I develop the application and am responsible for its security. Remote, full time.') },
   { company: same('JELCH Group'), when: t('Jun. 2026 – hoje', 'Jun 2026 – present'), role: t('COO e sócio', 'COO and partner'), what: t('Cuido de prioridade, prazo e entrega. No Achô!, acompanho desenvolvimento, teste e usabilidade.', 'I handle priorities, deadlines and delivery. On Achô!, I oversee development, testing and usability.') },
   { company: t('Confidencial', 'Confidential'), when: t('Mar. – mai. 2026', 'Mar – May 2026'), role: t('Pentester freelance', 'Freelance pentester'), what: t('Testei aplicações web em produção, com o OWASP Top 10 como base. Escrevi os relatórios, com PoC e como corrigir, e expliquei os riscos para os responsáveis.', 'Tested production web applications, based on the OWASP Top 10. Wrote the reports, with PoCs and fixes, and walked stakeholders through the risks.') },

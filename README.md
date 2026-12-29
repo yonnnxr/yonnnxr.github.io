@@ -1,6 +1,6 @@
 # Portfólio de Carlos Eduardo Borges (kernely)
 
-Site em [yonnnxr.github.io](https://yonnnxr.github.io), em português e inglês, com tema claro e escuro.
+Site em [carlosborges.cepbsolutions.com.br](https://carlosborges.cepbsolutions.com.br), em português e inglês, com tema claro e escuro.
 
 Astro, TypeScript, CSS e GSAP. Precisa do Node 22 ou mais novo.
 
@@ -22,4 +22,4 @@ npm run dev
 
 ## Publicação
 
-Cada push na `main` publica no GitHub Pages por `.github/workflows/deploy.yml`.
+Cada push na `main` publica no Cloudflare Pages, no endereço principal, e no GitHub Pages por `.github/workflows/deploy.yml`. O `yonnnxr.github.io` e o `carloseduardoborges.pages.dev` levam ao endereço principal.

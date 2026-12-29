@@ -455,6 +455,9 @@ async function start() {
   new ResizeObserver(() => { measure(); }).observe($('main'));
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; measure(); ScrollTrigger.refresh(); } else measure(); });
   addEventListener('load', () => { measure(); ScrollTrigger.refresh(); });
+  // com a página aberta, busca o resto das fotos: o recorte da animação faria cada uma carregar só ao aparecer
+  const photosNow = () => $$<HTMLImageElement>('.photo img').forEach((img) => { img.loading = 'eager'; });
+  if (document.readyState === 'complete') photosNow(); else addEventListener('load', photosNow);
 }
 ScrollTrigger.config({ ignoreMobileResize: true });
 start();
